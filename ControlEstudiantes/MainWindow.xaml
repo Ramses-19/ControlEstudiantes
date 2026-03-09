@@ -1,0 +1,111 @@
+﻿<Window x:Class="ControlEstudiantes.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ControlEstudiantes.ViewModels"
+        xmlns:views="clr-namespace:ControlEstudiantes.Views"
+        Title="Control Estudiantes"
+        Height="600"
+        Width="980"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6F9">
+
+    <Window.Resources>
+
+        <DataTemplate DataType="{x:Type vm:AddStudentViewModel}">
+            <views:AddStudentView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:UpdateStudentViewModel}">
+            <views:UpdateStudentView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:DeleteStudentViewModel}">
+            <views:DeleteStudentView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:ConsultStudentViewModel}">
+            <views:ConsultStudentView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:AverageViewModel}">
+            <views:AverageView/>
+        </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:ListStudentsViewModel}">
+            <views:ListStudentsView/>
+        </DataTemplate>
+
+    </Window.Resources>
+
+
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <Border Grid.Column="0" Background="#E3E8ED" Padding="10">
+
+            <StackPanel>
+
+                <TextBlock Text="Sistema Control de Estudiantes"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Margin="0,0,0,15"/>
+
+                <ItemsControl ItemsSource="{Binding MenuOptions}">
+
+                    <ItemsControl.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Button Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}"
+                                    Margin="0,0,0,8"
+                                    BorderThickness="0">
+
+                                <Button.Template>
+
+                                    <ControlTemplate TargetType="Button">
+
+                                        <Border Background="#5B7C99"
+                                                CornerRadius="8"
+                                                Padding="10">
+
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"/>
+
+                                        </Border>
+
+                                    </ControlTemplate>
+
+                                </Button.Template>
+
+                                <TextBlock Text="{Binding Title}"
+                                           Foreground="White"
+                                           FontWeight="SemiBold"/>
+
+                            </Button>
+
+                        </DataTemplate>
+
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
+            </StackPanel>
+
+        </Border>
+
+
+        <Border Grid.Column="1" Background="White" Margin="10" Padding="15">
+
+            <ContentControl Content="{Binding CurrentViewModel}"/>
+
+        </Border>
+
+    </Grid>
+
+</Window>

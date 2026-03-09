@@ -1,0 +1,9 @@
+﻿<UserControl x:Class="ControlEstudiantes.Views.AverageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <TextBlock Text="Pantalla Calcular Promedio"
+                   FontSize="22"
+                   FontWeight="SemiBold"/>
+    </Grid>
+</UserControl>
